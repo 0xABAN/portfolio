@@ -3,6 +3,7 @@ import { CdPlayer, type useCdPlayerAudio } from "./CdPlayer";
 import { Experience } from "./Experience";
 import { Explorer } from "./Explorer";
 import { GitHubGraph } from "./GitHubGraph";
+import { InternetExplorer } from "./InternetExplorer";
 import { Paint } from "./Paint";
 import { RecycleBin } from "./RecycleBin";
 import { Terminal } from "./Terminal";
@@ -53,6 +54,8 @@ export const WindowContent = memo(function WindowContent({
 			return <Terminal />;
 		case "recycle-bin":
 			return <RecycleBin onCloseAction={() => onClose(id)} />;
+		case "browser":
+			return <InternetExplorer />;
 		case "explorer":
 			return <Explorer folderId={folderId} onOpenAction={onOpenShell} />;
 	}

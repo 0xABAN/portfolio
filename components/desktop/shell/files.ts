@@ -6,6 +6,7 @@ const RESUME_URL = `${GITHUB_URL}/jobs/blob/main/resumes/default/Adam_Torres_Enc
 
 const DOCUMENTS = [
 	{ id: "experience", name: "experience.exe", icon: "/icons/playstation.svg", open: "experience", type: "Application" },
+	{ id: "blogs", name: "blogs.html", icon: "/icons/internet.webp", open: "internet-explorer", type: "Internet Document (HTML)" },
 	{ id: "resume", name: "resume.doc", icon: "/icons/document.webp", href: RESUME_URL, type: "Microsoft Word Document" },
 ] as const;
 
@@ -22,6 +23,7 @@ function game(id: string, label: string, href: string): DeskIcon {
 }
 
 const DESK_ICONS: DeskIcon[] = [
+	{ id: "internet", label: "The Internet", src: "/icons/internet.webp", open: "internet-explorer" },
 	game("hollow-knight", "Hollow Knight", "https://store.steampowered.com/app/367520/Hollow_Knight/"),
 	game("silksong", "Silksong", "https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/"),
 	game("terraria", "Terraria", "https://store.steampowered.com/app/105600/Terraria/"),
@@ -73,7 +75,7 @@ export function byCatalogOrder(a: { id: string }, b: { id: string }) {
 const DESKTOP_PATH = "C:\\Windows\\Desktop";
 export const BIN_ICON = { empty: "/icons/recycle-bin-empty.webp", full: "/icons/recycle-bin-full.webp" };
 
-export const STORAGE_KEY = "portfolio.shell.v3";
+export const STORAGE_KEY = "portfolio.shell.v5";
 
 export type ShellNode = { id: string; parentId: string };
 

@@ -33,7 +33,7 @@ test("delete, save, restore and permanent delete keep each item's identity", () 
 
 test("a folder is one entry and never includes separately deleted children", () => {
 	const state = remove(remove(), ["secrets", "resume", "secrets", "bogus", "recycle-bin"], 2000);
-	assert.deepEqual(state.entries.map((entry) => entry.nodes.map((node) => node.id)), [["experience"], ["secrets", "resume"]]);
+	assert.deepEqual(state.entries.map((entry) => entry.nodes.map((node) => node.id)), [["experience"], ["secrets", "blogs", "resume"]]);
 	assert.deepEqual(remove(state, ["experience", "unknown"], 3000), state);
 });
 

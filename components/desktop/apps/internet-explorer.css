@@ -1,0 +1,12 @@
+.ie__toolbar { height: 28px; }
+.ie__throbber { margin-left: auto; image-rendering: pixelated; }
+.ie__throbber--busy { animation: ie-spin 1s steps(8) infinite; }
+
+@keyframes ie-spin {
+	to { transform: rotateY(360deg); }
+}
+
+.ie__address { display: flex; flex: none; align-items: center; gap: 6px; height: 26px; padding: 0 4px; border-bottom: 1px solid var(--chrome-lo); }
+.ie__address input { flex: 1; min-width: 0; height: 20px; padding: 0 3px; background: #fff; color: #000; font: inherit; }
+
+.ie__page { flex: 1; width: 100%; min-height: 0; background: #fff; }

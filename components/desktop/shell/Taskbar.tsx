@@ -11,6 +11,7 @@ const GROUPS = [
 			{ app: "terminal", label: "MS-DOS Prompt", icon: "/icons/terminal.svg" },
 			{ app: "github", label: "Activity", icon: "/icons/code.svg" },
 			{ app: "cd-player", label: "CD Player", icon: "/icons/cd.webp" },
+			{ app: "internet-explorer", label: "Internet Explorer", icon: "/icons/internet.webp" },
 		],
 	},
 	{

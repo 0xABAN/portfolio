@@ -7,7 +7,7 @@ export type DesktopWindow = {
 	h: number;
 	z: number;
 	src?: string;
-	kind?: "error" | "paint" | "github" | "experience" | "terminal" | "explorer" | "cd-player" | "recycle-bin";
+	kind?: "error" | "paint" | "github" | "experience" | "terminal" | "explorer" | "cd-player" | "recycle-bin" | "browser";
 	icon?: string;
 	parentId?: string;
 	minimized?: boolean;
@@ -227,6 +227,17 @@ function makeRecycleBinWindow(z: number, vw: number, vh: number): DesktopWindow 
 	};
 }
 
+function makeBrowserWindow(z: number, vw: number, vh: number): DesktopWindow {
+	return {
+		id: "internet-explorer",
+		title: "Microsoft Internet Explorer",
+		kind: "browser",
+		icon: "/icons/internet.webp",
+		z,
+		...layoutCentered(760, 620, vw, vh),
+	};
+}
+
 export function altCropStyle(child: Pick<DesktopWindow, "x" | "y">, parent: Rect) {
 	const img = paintImageBounds(parent);
 
@@ -238,7 +249,7 @@ export function altCropStyle(child: Pick<DesktopWindow, "x" | "y">, parent: Rect
 	};
 }
 
-export type AppId = "me" | "terminal" | "github" | "explorer" | "experience" | "cd-player" | "recycle-bin";
+export type AppId = "me" | "terminal" | "github" | "explorer" | "experience" | "cd-player" | "recycle-bin" | "internet-explorer";
 
 export function isDecoration(w: DesktopWindow) {
 	return w.kind === "error" || w.id === "new";
@@ -253,6 +264,7 @@ function createAppWindows(windows: DesktopWindow[], id: AppId, vw: number, vh: n
 
 	if (id === "recycle-bin") return [makeRecycleBinWindow(z, vw, vh)];
 	if (id === "experience") return [makeExperienceWindow(z, vw, vh)];
+	if (id === "internet-explorer") return [makeBrowserWindow(z, vw, vh)];
 
 	return layoutDesktop(vw, vh).filter((w) => w.id === id || w.parentId === id);
 }

@@ -2,7 +2,7 @@ import { runCheck } from "./browser.mjs";
 
 async function checkRecycling(page) {
 	const check = (value, message) => { if (!value) throw new Error(message); };
-	const key = "portfolio.shell.v3";
+	const key = "portfolio.shell.v5";
 	const errors = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.setViewportSize({ width: 1440, height: 900 });
