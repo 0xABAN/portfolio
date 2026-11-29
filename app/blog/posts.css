@@ -1,0 +1,45 @@
+@font-face { font-family: "Rose Tinted"; src: url("/fonts/rose-tinted-bolditalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+body {
+	background: #f8c8cf;
+	font-size: 18px;
+}
+
+.posts {
+	width: fit-content;
+	margin: 0 auto;
+}
+
+.posts h1 {
+	font-family: "Rose Tinted", serif;
+	font-style: italic;
+	font-weight: bold;
+	text-align: center;
+}
+
+.posts table {
+	margin: 0 auto;
+}
+
+.posts td + td {
+	padding-left: 48px;
+	text-align: right;
+}
+
+.post {
+	max-width: 384px;
+	margin: 0 auto;
+	padding: 64px 16px 96px;
+	line-height: 1.8;
+}
+
+.post h1 {
+	margin: 0 0 0.6em;
+	font-family: "Times New Roman", Times, serif;
+	font-weight: normal;
+	line-height: 1.1;
+}
+
+.post-date {
+	margin-bottom: 0;
+}
