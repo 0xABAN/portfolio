@@ -25,6 +25,14 @@ async function checkInternetExplorer(page) {
 	await site.getByRole("link", { name: "2026 & why i must change" }).waitFor();
 	check(await back.isDisabled(), "Back is enabled on the start page");
 
+	await page.evaluate(() => document.addEventListener("mousemove", (event) => { window.lastMove = [event.clientX, event.clientY]; }));
+	const frameBox = await page.locator(".ie__page").boundingBox();
+	const [x, y] = [Math.round(frameBox.x + frameBox.width / 2), Math.round(frameBox.y + frameBox.height / 2)];
+	await page.mouse.move(x - 5, y - 5);
+	await page.mouse.move(x, y);
+	const [movedX, movedY] = await page.evaluate(() => window.lastMove);
+	check(Math.abs(movedX - x) <= 1 && Math.abs(movedY - y) <= 1, "The cat cannot see the mouse over the web page");
+
 	const historyLength = await page.evaluate(() => history.length);
 	await site.getByRole("link", { name: "2026 & why i must change" }).click();
 	await site.getByRole("heading", { name: "2026 & why i must change", level: 1 }).waitFor();

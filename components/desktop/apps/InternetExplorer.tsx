@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { MenuButton, useShell } from "../shell/Shell";
+import { desktopScale } from "../windows";
 import "./internet-explorer.css";
 
 const HOME = "/blog";
@@ -69,6 +70,17 @@ export function InternetExplorer() {
 			event.stopPropagation();
 			navigate(link.href);
 		}, true);
+
+		frame.current?.contentWindow?.addEventListener("mousemove", (event) => {
+			const page = frame.current!;
+			const rect = page.getBoundingClientRect();
+			const scale = desktopScale();
+
+			document.dispatchEvent(new MouseEvent("mousemove", {
+				clientX: rect.left + (page.clientLeft + event.clientX) * scale,
+				clientY: rect.top + (page.clientTop + event.clientY) * scale,
+			}));
+		}, { passive: true });
 	}
 
 	return (
