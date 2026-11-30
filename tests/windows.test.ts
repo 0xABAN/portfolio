@@ -33,11 +33,11 @@ test("the default arrangement fits the 1710x900 design screen", () => {
 	}
 });
 
-test("secrets starts open as a small window over the lower-left of adam", () => {
+test("secrets starts open as a small window over the left of adam", () => {
 	const [adam, secrets] = ["me", "explorer"].map((id) => layoutDesktop(1710, 900).find((w) => w.id === id)!);
 	assert.ok(secrets.w <= 252 && secrets.h <= 190);
 	assert.ok(secrets.x < adam.x && secrets.x + secrets.w > adam.x);
-	assert.ok(secrets.y > adam.y + adam.h / 2 && secrets.y + secrets.h < adam.y + adam.h);
+	assert.ok(secrets.y > adam.y && secrets.y + secrets.h < adam.y + adam.h);
 	assert.ok(secrets.z > adam.z);
 });
 

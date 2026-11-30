@@ -148,7 +148,7 @@ function layoutGitHubWindow(anchor: Rect): Rect {
 function layoutExplorerWindow(anchor: Rect): Rect {
 	const w = 252;
 	const h = 190;
-	return { w, h, x: Math.round(anchor.x + anchor.w * 0.11 - 150), y: Math.round(anchor.y + anchor.h * 0.75 - h / 2) - 100 };
+	return { w, h, x: Math.round(anchor.x + anchor.w * 0.11 - 150), y: Math.round(anchor.y + anchor.h * 0.75 - h / 2) - 150 };
 }
 
 function makeCdPlayerWindow(z: number, vh: number): DesktopWindow {
