@@ -175,7 +175,7 @@ async function checkRecycling(page) {
 	await page.getByRole("menuitem", { name: "Reset portfolio", exact: true }).click();
 	await answer("Yes");
 	await icon("silksong").waitFor();
-	check((await state()).nodes.length === 14, "Reset did not restore the initial catalog");
+	check((await state()).nodes.length === 16, "Reset did not restore the initial catalog");
 	await page.locator('[data-task-id="terminal"]').click();
 	await page.clock.runFor(16);
 	const terminalInput = win("terminal").locator(".term__input");

@@ -16,7 +16,7 @@
 	position: fixed;
 	inset: 0;
 	background: var(--desktop-bg);
-	overflow: hidden;
+	overflow: clip;
 	font-family: "Win95 UI", Tahoma, sans-serif;
 	cursor: var(--cursor-arrow);
 }
