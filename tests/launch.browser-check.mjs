@@ -17,7 +17,7 @@ async function checkLaunches(page) {
 		window.openedLinks = [];
 		window.open = (...args) => { window.openedLinks.push(args); return null; };
 	});
-	await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+	await page.clock.pauseAt(await page.evaluate(() => Date.now() + 2000));
 	await page.locator(".restarting").waitFor();
 	await page.clock.runFor(900);
 	await page.locator(".taskbar").waitFor();

@@ -85,7 +85,7 @@ function lineClassName(line: string) {
 	return tone ? `restarting__line restarting__line--${tone}` : "restarting__line";
 }
 const RESTART_MS = 900;
-const RSOD_MS = 1000;
+const RSOD_MS = 2000;
 
 let preloads: HTMLImageElement[] | undefined;
 

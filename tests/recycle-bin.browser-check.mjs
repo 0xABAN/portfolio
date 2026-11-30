@@ -20,7 +20,7 @@ async function checkRecycling(page) {
 	await page.evaluate(() => localStorage.clear());
 	await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
 	await page.reload();
-	await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+	await page.clock.pauseAt(await page.evaluate(() => Date.now() + 2000));
 	const bin = () => page.locator("[data-recycle-bin]");
 	const icon = (id) => page.locator(`.desktop__icons [data-shell-item="${id}"]`);
 	const win = (id) => page.locator(`#desktop-window-${id}`);

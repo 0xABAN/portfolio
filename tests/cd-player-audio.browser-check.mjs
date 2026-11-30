@@ -67,7 +67,7 @@ async function checkAudio(page) {
 		await page.clock.resume();
 		await page.reload();
 		await page.locator(".rsod").waitFor();
-		await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+		await page.clock.pauseAt(await page.evaluate(() => Date.now() + 2000));
 		await page.evaluate((value) => { window.blockAudio = value; }, blocked);
 		await page.clock.runFor(900);
 		await page.locator(".taskbar").waitFor();
