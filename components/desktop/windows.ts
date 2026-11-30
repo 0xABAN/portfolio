@@ -147,7 +147,7 @@ function layoutGitHubWindow(anchor: Rect): Rect {
 
 function layoutExplorerWindow(anchor: Rect): Rect {
 	const w = 252;
-	const h = 190;
+	const h = 290;
 	return { w, h, x: Math.round(anchor.x + anchor.w * 0.11 - 150), y: Math.round(anchor.y + anchor.h * 0.75 - h / 2) };
 }
 
