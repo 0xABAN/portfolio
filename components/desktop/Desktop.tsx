@@ -35,6 +35,8 @@ const FILE_NOT_FOUND = "The file or folder could not be found. Restore it from t
 const FOLDER_LOAD_MS = 500;
 const APP_LOAD_MS = 1500;
 
+function stayInPlace() {}
+
 function isDesktopSurface(target: EventTarget) {
 	return !(target as HTMLElement).closest(".win, .taskbar, dialog");
 }
@@ -276,7 +278,7 @@ function DesktopWorkspace() {
 				minimizable={w.id !== "alt"}
 				frameless={w.kind === "experience"}
 				dragAnywhere={w.id === "alt"}
-				onActivateAction={activate}
+				onActivateAction={w.parentId ? stayInPlace : activate}
 				onMinimizeAction={minimizeWindow}
 				onCloseAction={!w.parentId && !isDecoration(w) ? closeWindow : undefined}
 				onMoveAction={w.id === "cd-player" ? undefined : move}
