@@ -56,7 +56,7 @@
 	position: absolute;
 	inset: 0 0 var(--taskbar-height);
 	background: radial-gradient(ellipse 72% 90% at var(--psp-dimmer-x, 50%) var(--psp-dimmer-y, 50%),
-		rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.62) 48%, rgba(0, 0, 0, 0.22) 78%, transparent 100%);
+		rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 48%, rgba(0, 0, 0, 0.14) 78%, transparent 100%);
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity 480ms ease;
